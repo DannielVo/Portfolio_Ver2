@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { ExternalLink, User } from 'lucide-react';
-import { motion } from 'motion/react';
-import { CONTACT_INFO } from '@/lib/portfolio-data';
-import developerPortrait from '@/src/assets/images/developer_portrait_1797078972707.jpg';
+import { useState } from "react";
+import Image from "next/image";
+import { ExternalLink, User } from "lucide-react";
+import { motion } from "motion/react";
+import { CONTACT_INFO } from "@/lib/portfolio-data";
+import developerPortrait from "@/src/assets/images/developer_portrait_1797078972707.jpg";
 
 export default function AboutSection() {
   const [imgError, setImgError] = useState(false);
@@ -17,7 +17,7 @@ export default function AboutSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
+      className="portfolio-section max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
     >
       <div className="flex items-center gap-6 mb-8">
         <h2 className="text-[32px] font-semibold leading-[1.25] tracking-[-0.03em] text-heading whitespace-nowrap">
@@ -43,7 +43,9 @@ export default function AboutSection() {
             ) : (
               <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
                 <User className="w-12 h-12 text-muted" aria-hidden="true" />
-                <span className="text-[14px] font-normal text-muted">Danniel Vo</span>
+                <span className="text-[14px] font-normal text-muted">
+                  Danniel Vo
+                </span>
               </div>
             )}
           </div>
@@ -51,13 +53,16 @@ export default function AboutSection() {
 
         <div className="flex flex-col gap-4 max-w-prose">
           <p className="text-[16px] font-normal leading-[1.6] text-body text-pretty">
-            I&apos;m a final-year Software Engineering student at Ton Duc Thang University with a strong interest in full-stack development and software engineering.
+            I&apos;m a final-year Software Engineering student at Ton Duc Thang
+            University with a strong interest in full-stack development and
+            software engineering.
           </p>
           <p className="text-[16px] font-normal leading-[1.6] text-body text-pretty">
-            I enjoy solving technical challenges, exploring new technologies, and building reliable, maintainable software.
+            I enjoy solving technical challenges, exploring new technologies,
+            and building reliable, maintainable software.
           </p>
           <p className="text-[16px] font-normal leading-[1.6] text-body text-pretty">
-            You can learn more about my professional journey through{' '}
+            You can learn more about my professional journey through{" "}
             <a
               href={CONTACT_INFO.linkedin}
               target="_blank"

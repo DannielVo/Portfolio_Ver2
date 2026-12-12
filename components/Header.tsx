@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { NAV_ITEMS } from '@/lib/portfolio-data';
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { NAV_ITEMS } from "@/lib/portfolio-data";
 
 export default function Header() {
-  const [activeSection, setActiveSection] = useState<string>('hello');
+  const [activeSection, setActiveSection] = useState<string>("hello");
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
+    const sections = NAV_ITEMS.map((item) =>
+      document.getElementById(item.id),
+    ).filter((el): el is HTMLElement => Boolean(el));
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -24,7 +24,7 @@ export default function Header() {
           }
         }
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: "-35% 0px -55% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -34,13 +34,13 @@ export default function Header() {
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setMobileOpen(false);
         menuBtnRef.current?.focus();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
   const handleCloseDrawer = () => {
@@ -50,7 +50,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[72px] bg-background/90 backdrop-blur-sm border-b border-border print:hidden">
+      <header className="sticky top-0 z-40 h-[var(--header-height)] shrink-0 bg-background/90 backdrop-blur-sm border-b border-border print:hidden">
         <div className="max-w-[1200px] mx-auto h-full px-6 md:px-12 flex items-center justify-between gap-8">
           <a
             href="#hello"
@@ -59,16 +59,19 @@ export default function Header() {
             Danniel <span className="text-primary">Vo</span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-8"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  aria-current={isActive ? 'true' : 'false'}
+                  aria-current={isActive ? "true" : "false"}
                   className={`nav-link text-[14px] font-medium leading-[1.5] whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-[6px] ${
-                    isActive ? 'text-primary' : 'text-body hover:text-primary'
+                    isActive ? "text-primary" : "text-body hover:text-primary"
                   }`}
                 >
                   {item.label}
@@ -108,14 +111,17 @@ export default function Header() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="mobile-nav-title"
-              initial={{ x: '100%' }}
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: "100%" }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-surface text-body border-l border-border p-6 flex flex-col shadow-2xl"
             >
               <div className="flex items-center justify-between mb-8">
-                <span id="mobile-nav-title" className="text-[22px] font-bold leading-[1.3] text-heading">
+                <span
+                  id="mobile-nav-title"
+                  className="text-[22px] font-bold leading-[1.3] text-heading"
+                >
                   Danniel <span className="text-primary">Vo</span>
                 </span>
                 <button
@@ -127,7 +133,10 @@ export default function Header() {
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
+              <nav
+                aria-label="Mobile navigation"
+                className="flex flex-col gap-3"
+              >
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -137,8 +146,8 @@ export default function Header() {
                       onClick={() => setMobileOpen(false)}
                       className={`py-2.5 px-3 rounded-[8px] text-[15px] font-medium transition-colors ${
                         isActive
-                          ? 'text-primary bg-background/60'
-                          : 'text-body hover:text-primary hover:bg-background/40'
+                          ? "text-primary bg-background/60"
+                          : "text-body hover:text-primary hover:bg-background/40"
                       }`}
                     >
                       {item.label}

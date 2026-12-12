@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { GraduationCap, MapPin } from 'lucide-react';
-import { motion } from 'motion/react';
-import { EDUCATION_ITEMS, type EducationItem } from '@/lib/portfolio-data';
+import { useState } from "react";
+import Image from "next/image";
+import { GraduationCap, MapPin } from "lucide-react";
+import { motion } from "motion/react";
+import { EDUCATION_ITEMS, type EducationItem } from "@/lib/portfolio-data";
 
 function EducationCard({ item }: { item: EducationItem }) {
   const [imgError, setImgError] = useState(false);
@@ -13,13 +13,13 @@ function EducationCard({ item }: { item: EducationItem }) {
     <motion.article
       initial={{
         opacity: 0.2,
-        x: item.side === 'left' ? -14 : 14,
+        x: item.side === "left" ? -14 : 14,
       }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration: 0.4,
-        delay: item.side === 'right' ? 0.1 : 0,
+        delay: item.side === "right" ? 0.1 : 0,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="flex flex-col bg-surface border border-border rounded-[12px] overflow-hidden hover:border-primary transition-colors duration-200"
@@ -37,11 +37,19 @@ function EducationCard({ item }: { item: EducationItem }) {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6 text-center bg-surface">
-            <GraduationCap className="w-9 h-9 text-primary" aria-hidden="true" />
-            <span className="text-[14px] font-medium text-heading">{item.institution}</span>
+            <GraduationCap
+              className="w-9 h-9 text-primary"
+              aria-hidden="true"
+            />
+            <span className="text-[14px] font-medium text-heading">
+              {item.institution}
+            </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-background/10 pointer-events-none" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-background/10 pointer-events-none"
+          aria-hidden="true"
+        />
       </div>
 
       <div className="flex flex-col p-6 gap-2">
@@ -93,7 +101,7 @@ export default function EducationSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
+      className="portfolio-section max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
     >
       <div className="flex items-center gap-6 mb-8">
         <h2 className="text-[32px] font-semibold leading-[1.25] tracking-[-0.03em] text-heading whitespace-nowrap">

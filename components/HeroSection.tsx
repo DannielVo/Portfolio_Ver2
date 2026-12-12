@@ -1,18 +1,24 @@
-'use client';
+"use client";
 
-import { FileText, Mail } from 'lucide-react';
-import { motion } from 'motion/react';
-import DannielKeyboard from '@/components/DannielKeyboard';
+import { FileText, Mail } from "lucide-react";
+import { motion } from "motion/react";
+import DannielKeyboard from "@/components/DannielKeyboard";
 
 interface HeroSectionProps {
   onOpenResume: () => void;
   onOpenContact: () => void;
 }
 
-export default function HeroSection({ onOpenResume, onOpenContact }: HeroSectionProps) {
+export default function HeroSection({
+  onOpenResume,
+  onOpenContact,
+}: HeroSectionProps) {
   return (
-    <section id="hello" className="max-w-[1200px] mx-auto px-6 md:px-12 pt-12 pb-28">
-      <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] items-center gap-12 min-h-[520px]">
+    <section
+      id="hello"
+      className="portfolio-section max-w-[1200px] mx-auto px-6 md:px-12 pt-12 pb-28 flex flex-col justify-center"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] items-center gap-12">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -29,7 +35,8 @@ export default function HeroSection({ onOpenResume, onOpenContact }: HeroSection
             Full-stack Developer.
           </p>
           <p className="text-[16px] font-normal leading-[1.6] text-body max-w-prose text-pretty mt-1">
-            Passionate about building reliable web applications and solving meaningful engineering challenges.
+            Passionate about building reliable web applications and solving
+            meaningful engineering challenges.
           </p>
           <div className="flex flex-wrap items-center gap-4 mt-4">
             <button

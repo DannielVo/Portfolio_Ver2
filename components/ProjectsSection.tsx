@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image, { type StaticImageData } from 'next/image';
-import { ArrowUpRight, FileCode2, Grid3X3, QrCode, X } from 'lucide-react';
-import { motion } from 'motion/react';
-import { FEATURED_PROJECTS, type ProjectItem } from '@/lib/portfolio-data';
-import { GitHubBrandMark } from '@/components/BrandLogos';
-import wepotImg from '@/src/assets/images/wepot_project_preview_1797078970898.jpg';
-import gomindImg from '@/src/assets/images/gomind_project_preview_1797078971221.jpg';
-import readexaImg from '@/src/assets/images/readexa_project_preview_1797078970072.jpg';
+import { useState } from "react";
+import Image, { type StaticImageData } from "next/image";
+import { ArrowUpRight, FileCode2, Grid3X3, QrCode, X } from "lucide-react";
+import { motion } from "motion/react";
+import { FEATURED_PROJECTS, type ProjectItem } from "@/lib/portfolio-data";
+import { GitHubBrandMark } from "@/components/BrandLogos";
+import wepotImg from "@/src/assets/images/wepot_project_preview_1797078970898.jpg";
+import gomindImg from "@/src/assets/images/gomind_project_preview_1797078971221.jpg";
+import readexaImg from "@/src/assets/images/readexa_project_preview_1797078970072.jpg";
 
-const PROJECT_IMAGES: Record<ProjectItem['imageKey'], StaticImageData> = {
+const PROJECT_IMAGES: Record<ProjectItem["imageKey"], StaticImageData> = {
   wepot: wepotImg,
   gomind: gomindImg,
   readexa: readexaImg,
@@ -36,10 +36,10 @@ function ProjectCard({
   const [imgError, setImgError] = useState(false);
 
   const renderFallbackIcon = () => {
-    if (project.imageKey === 'wepot') {
+    if (project.imageKey === "wepot") {
       return <QrCode className="w-9 h-9 text-primary" aria-hidden="true" />;
     }
-    if (project.imageKey === 'gomind') {
+    if (project.imageKey === "gomind") {
       return <Grid3X3 className="w-9 h-9 text-primary" aria-hidden="true" />;
     }
     return <FileCode2 className="w-9 h-9 text-primary" aria-hidden="true" />;
@@ -66,7 +66,9 @@ function ProjectCard({
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6 text-center transition-transform duration-200 group-hover:scale-[1.03]">
             {renderFallbackIcon()}
-            <span className="text-[14px] font-medium text-heading">{project.title} Preview</span>
+            <span className="text-[14px] font-medium text-heading">
+              {project.title} Preview
+            </span>
           </div>
         )}
       </button>
@@ -95,8 +97,8 @@ function ProjectCard({
                 onClick={() => onSelectSkill(tech)}
                 className={`inline-flex items-center px-2 py-1 rounded-[6px] text-[13px] font-medium leading-[1.5] whitespace-nowrap shrink-0 border transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                   isMatched
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-background border-border text-primary hover:border-primary'
+                    ? "bg-primary text-on-primary border-primary"
+                    : "bg-background border-border text-primary hover:border-primary"
                 }`}
               >
                 {tech}
@@ -139,8 +141,8 @@ export default function ProjectsSection({
   const filteredProjects = selectedSkill
     ? FEATURED_PROJECTS.filter((project) =>
         project.techStack.some(
-          (tech) => tech.toLowerCase() === selectedSkill.toLowerCase()
-        )
+          (tech) => tech.toLowerCase() === selectedSkill.toLowerCase(),
+        ),
       )
     : FEATURED_PROJECTS;
 
@@ -151,7 +153,7 @@ export default function ProjectsSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
+      className="portfolio-section max-w-[1200px] mx-auto px-6 md:px-12 pb-28"
     >
       <div className="flex items-center gap-6 mb-8">
         <h2 className="text-[32px] font-semibold leading-[1.25] tracking-[-0.03em] text-heading whitespace-nowrap">
@@ -163,9 +165,9 @@ export default function ProjectsSection({
       {selectedSkill && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-surface border border-border rounded-[8px]">
           <p className="text-[14px] text-body">
-            Showing projects built with{' '}
+            Showing projects built with{" "}
             <span className="font-medium text-primary">{selectedSkill}</span> (
-            <span className="tabular-nums">{filteredProjects.length}</span> of{' '}
+            <span className="tabular-nums">{filteredProjects.length}</span> of{" "}
             <span className="tabular-nums">{FEATURED_PROJECTS.length}</span>)
           </p>
           <button
@@ -200,7 +202,8 @@ export default function ProjectsSection({
               No featured project directly tags {selectedSkill}
             </h3>
             <p className="text-[14px] text-body">
-              {selectedSkill} is part of my broader engineering toolkit across coursework and backend services.
+              {selectedSkill} is part of my broader engineering toolkit across
+              coursework and backend services.
             </p>
           </div>
           <button

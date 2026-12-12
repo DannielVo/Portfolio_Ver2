@@ -14,14 +14,14 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications and solving meaningful engineering challenges.",
   openGraph: {
-    title: "Danniel Vo — Full-stack Developer",
+    title: "Danniel Vo - Full-stack Developer",
     description:
       "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Danniel Vo — Full-stack Developer",
+    title: "Danniel Vo - Full-stack Developer",
     description:
       "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.",
   },
