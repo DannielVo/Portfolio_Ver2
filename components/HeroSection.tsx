@@ -1,0 +1,65 @@
+'use client';
+
+import { FileText, Mail } from 'lucide-react';
+import { motion } from 'motion/react';
+import DannielKeyboard from '@/components/DannielKeyboard';
+
+interface HeroSectionProps {
+  onOpenResume: () => void;
+  onOpenContact: () => void;
+}
+
+export default function HeroSection({ onOpenResume, onOpenContact }: HeroSectionProps) {
+  return (
+    <section id="hello" className="max-w-[1200px] mx-auto px-6 md:px-12 pt-12 pb-28">
+      <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] items-center gap-12 min-h-[520px]">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-start gap-4"
+        >
+          <p className="text-[14px] font-medium leading-[1.5] text-primary">
+            Hello, my name is
+          </p>
+          <h1 className="text-[44px] sm:text-[56px] lg:text-[64px] font-bold leading-[1.1] tracking-[-0.03em] text-heading text-balance">
+            Danniel Vo.
+          </h1>
+          <p className="text-[24px] lg:text-[32px] font-semibold leading-[1.25] text-body text-balance">
+            Full-stack Developer.
+          </p>
+          <p className="text-[16px] font-normal leading-[1.6] text-body max-w-prose text-pretty mt-1">
+            Passionate about building reliable web applications and solving meaningful engineering challenges.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 mt-4">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center justify-center gap-2 h-12 px-5 bg-primary text-on-primary rounded-[8px] text-[14px] font-medium leading-[1.5] whitespace-nowrap shrink-0 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 cursor-pointer"
+            >
+              <FileText className="w-[18px] h-[18px]" aria-hidden="true" />
+              <span>Resume</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="inline-flex items-center justify-center gap-2 h-12 px-5 bg-background text-heading border border-border rounded-[8px] text-[14px] font-medium leading-[1.5] whitespace-nowrap shrink-0 hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 cursor-pointer"
+            >
+              <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
+              <span>Email</span>
+            </button>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center justify-center w-full"
+        >
+          <DannielKeyboard />
+        </motion.div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-primary: #91D8C0;
+  --color-primary-hover: #ABE5D1;
+  --color-on-primary: #080D10;
+  --color-background: #080D10;
+  --color-surface: #10191E;
+  --color-border: #24343B;
+  --color-heading: #EBF6F9;
+  --color-body: #B0C1C8;
+  --color-muted: #8CA4AB;
+  --color-keycap-top: #2A373D;
+  --color-keycap-front: #0E161B;
+  --color-keycap-side: #1F2B31;
+  --color-keycap-base: #35434A;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: #91D8C0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link[aria-current='true']::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
