@@ -1,29 +1,29 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import './globals.css';
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
 
 const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: 'Danniel Vo — Full-stack Developer',
+  title: "Danniel Vo - Full-stack Developer",
   description:
-    'Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications and solving meaningful engineering challenges.',
+    "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications and solving meaningful engineering challenges.",
   openGraph: {
-    title: 'Danniel Vo — Full-stack Developer',
+    title: "Danniel Vo — Full-stack Developer",
     description:
-      'Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.',
-    type: 'website',
+      "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Danniel Vo — Full-stack Developer',
+    card: "summary_large_image",
+    title: "Danniel Vo — Full-stack Developer",
     description:
-      'Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.',
+      "Portfolio of Danniel Vo, a Software Engineering student and Full-stack Developer passionate about building reliable web applications.",
   },
 };
 
