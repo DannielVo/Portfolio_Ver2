@@ -54,9 +54,9 @@ export default function Header() {
         <div className="max-w-[1200px] mx-auto h-full px-6 md:px-12 flex items-center justify-between gap-8">
           <a
             href="#hello"
-            className="text-[22px] font-bold leading-[1.3] text-heading whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-[6px]"
+            className="text-[22px] font-bold leading-[1.3] text-heading whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-[6px] hover:text-primary transition-colors duration-300"
           >
-            Danniel <span className="text-primary">Vo</span>
+            Trong Vo
           </a>
 
           <nav

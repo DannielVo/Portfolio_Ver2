@@ -91,40 +91,6 @@ export function ResumeModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const handleDownloadMarkdown = () => {
-    const md = [
-      `# ${CONTACT_INFO.name} — ${CONTACT_INFO.role}`,
-      `${CONTACT_INFO.location} | ${CONTACT_INFO.email}`,
-      '',
-      '## Summary',
-      'Final-year Software Engineering student at Ton Duc Thang University passionate about building reliable web applications and solving meaningful engineering challenges.',
-      '',
-      '## Education',
-      ...EDUCATION_ITEMS.map(
-        (ed) =>
-          `- **${ed.institution}** (${ed.period}) — ${ed.degree}${ed.major ? `, ${ed.major}` : ''} | ${ed.gpa} | ${ed.location}`
-      ),
-      '',
-      '## Technical Skills',
-      ...SKILL_CATEGORIES.map(
-        (cat) => `- **${cat.title}**: ${cat.items.map((i) => i.name).join(', ')}`
-      ),
-      '',
-      '## Featured Projects',
-      ...FEATURED_PROJECTS.map(
-        (p) =>
-          `- **${p.title}** (${p.category}): ${p.summary} [${p.techStack.join(', ')}]`
-      ),
-    ].join('\n');
-
-    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Danniel_Vo_Resume.md';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <ModalShell isOpen={isOpen} onClose={onClose} titleId="resume-modal-title" maxWidthClass="max-w-3xl">
@@ -138,14 +104,15 @@ export function ResumeModal({
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleDownloadMarkdown}
+          <a
+            href={CONTACT_INFO.resume}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 h-9 px-3 bg-background text-heading border border-border rounded-[8px] text-[13px] font-medium hover:border-primary hover:text-primary transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Download</span>
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => window.print()}
