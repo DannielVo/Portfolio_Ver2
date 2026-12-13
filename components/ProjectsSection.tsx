@@ -6,9 +6,9 @@ import { ArrowUpRight, FileCode2, Grid3X3, QrCode, X } from "lucide-react";
 import { motion } from "motion/react";
 import { FEATURED_PROJECTS, type ProjectItem } from "@/lib/portfolio-data";
 import { GitHubBrandMark } from "@/components/BrandLogos";
-import wepotImg from "@/src/assets/images/wepot_project_preview_1797078970898.jpg";
-import gomindImg from "@/src/assets/images/gomind_project_preview_1797078971221.jpg";
-import readexaImg from "@/src/assets/images/readexa_project_preview_1797078970072.jpg";
+import wepotImg from "@/src/assets/images/WePot.png";
+import gomindImg from "@/src/assets/images/go_game.png";
+import readexaImg from "@/src/assets/images/Readexa.png";
 
 const PROJECT_IMAGES: Record<ProjectItem["imageKey"], StaticImageData> = {
   wepot: wepotImg,

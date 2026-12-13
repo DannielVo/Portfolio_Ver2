@@ -167,7 +167,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     imageKey: "wepot",
     imageAlt:
       "WePot multi-branch restaurant QR ordering and kitchen dashboard interface",
-    hasLiveDemo: true,
+    hasLiveDemo: false,
     demoUrl: "https://wepot.dannielvo.dev",
     githubUrl: "https://github.com/dannielvo/wepot",
   },
@@ -190,9 +190,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     imageKey: "gomind",
     imageAlt:
       "GoMind AI digital Go board and Minimax search tree evaluation interface",
-    hasLiveDemo: false,
-    demoUrl: "",
-    githubUrl: "https://github.com/dannielvo/gomind-ai",
+    hasLiveDemo: true,
+    demoUrl: "https://youtu.be/r2gwfIkA1Qw",
+    githubUrl: "https://github.com/DannielVo/GoMind_AI_PC",
   },
   {
     id: "readexa",
@@ -214,7 +214,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     imageAlt:
       "Readexa split-pane GitHub README markdown editor and live preview",
     hasLiveDemo: true,
-    demoUrl: "https://readexa.dannielvo.dev",
-    githubUrl: "https://github.com/dannielvo/readexa",
+    demoUrl: "https://readexa.netlify.app/",
+    githubUrl: "https://github.com/DannielVo/Readexa",
   },
 ];
