@@ -74,7 +74,7 @@ function ModalShell({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto bg-surface border border-border rounded-[12px] text-body shadow-2xl print:max-h-none print:overflow-visible print:border-0 print:shadow-none`}
+            className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto hide-scrollbar bg-surface border border-border rounded-[12px] text-body shadow-2xl print:max-h-none print:overflow-visible print:border-0 print:shadow-none`}
           >
             {children}
           </motion.div>
@@ -528,17 +528,6 @@ export function ProjectModal({
             </div>
 
             <div className="pt-4 border-t border-border flex flex-wrap items-center gap-3">
-              {project.hasLiveDemo && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-11 px-4 bg-primary text-on-primary rounded-[8px] text-[14px] font-medium hover:bg-primary-hover transition-colors"
-                >
-                  <span>Visit Live Deployment</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              )}
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -546,8 +535,19 @@ export function ProjectModal({
                 className="inline-flex items-center gap-1.5 h-11 px-4 bg-background text-heading border border-border rounded-[8px] text-[14px] font-medium hover:border-primary hover:text-primary transition-colors"
               >
                 <GitHubBrandMark className="w-4 h-4" />
-                <span>View Source on GitHub</span>
+                <span>GitHub</span>
               </a>
+              {project.hasLiveDemo && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 bg-primary text-on-primary rounded-[8px] text-[14px] font-medium hover:bg-primary-hover transition-colors"
+                >
+                  <span>View Demo</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </>
