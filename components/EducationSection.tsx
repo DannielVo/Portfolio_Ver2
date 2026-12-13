@@ -81,7 +81,7 @@ function EducationCard({ item }: { item: EducationItem }) {
           {item.gpa}
         </p>
 
-        <div className="pt-2 border-t border-border flex items-center gap-1 text-[14px] font-normal leading-[1.5] text-muted">
+        <div className="pt-3 border-t border-border flex items-center gap-1 text-[14px] font-normal leading-[1.5] text-muted">
           <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{item.location}</span>
         </div>

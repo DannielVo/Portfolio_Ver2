@@ -1,6 +1,7 @@
 export interface SkillItem {
   name: string;
   logoKey: string;
+  logoUrl?: string;
 }
 
 export interface SkillCategory {
@@ -95,47 +96,165 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "skills-frontend",
     title: "Frontend Development",
     items: [
-      { name: "React", logoKey: "react" },
-      { name: "Next.js", logoKey: "nextjs" },
-      { name: "TypeScript", logoKey: "typescript" },
-      { name: "JavaScript", logoKey: "javascript" },
-      { name: "HTML5", logoKey: "html5" },
-      { name: "CSS3", logoKey: "css3" },
-      { name: "Tailwind CSS", logoKey: "tailwindcss" },
+      {
+        name: "React",
+        logoKey: "react",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        logoKey: "nextjs",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/nextjs/nextjs-plain.svg",
+      },
+      {
+        name: "TypeScript",
+        logoKey: "typescript",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "JavaScript",
+        logoKey: "javascript",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      },
+      {
+        name: "HTML5",
+        logoKey: "html5",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      },
+      {
+        name: "CSS3",
+        logoKey: "css3",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        logoKey: "tailwindcss",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      },
     ],
   },
   {
     id: "skills-backend",
     title: "Backend & Database",
     items: [
-      { name: "Node.js", logoKey: "nodejs" },
-      { name: "Express.js", logoKey: "expressjs" },
-      { name: "Python", logoKey: "python" },
-      { name: "FastAPI", logoKey: "fastapi" },
-      { name: "PostgreSQL", logoKey: "postgresql" },
-      { name: "MongoDB", logoKey: "mongodb" },
+      {
+        name: "Node.js",
+        logoKey: "nodejs",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+      },
+      {
+        name: "Express.js",
+        logoKey: "expressjs",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/express/express-original.svg",
+      },
+      {
+        name: "Python",
+        logoKey: "python",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      },
+      {
+        name: "FastAPI",
+        logoKey: "fastapi",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/fastapi/fastapi-plain.svg",
+      },
+      {
+        name: "PostgreSQL",
+        logoKey: "postgresql",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+      },
+      {
+        name: "MongoDB",
+        logoKey: "mongodb",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+      },
     ],
   },
   {
     id: "skills-devops",
     title: "Testing & DevOps",
     items: [
-      { name: "Pytest", logoKey: "pytest" },
-      { name: "Docker", logoKey: "docker" },
-      { name: "AWS", logoKey: "aws" },
-      { name: "Nginx", logoKey: "nginx" },
-      { name: "Git", logoKey: "git" },
-      { name: "GitHub", logoKey: "github" },
-      { name: "Bash", logoKey: "bash" },
+      {
+        name: "Pytest",
+        logoKey: "pytest",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/pytest/pytest-original.svg",
+      },
+      {
+        name: "Postman",
+        logoKey: "postman",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/postman/postman-original.svg",
+      },
+      {
+        name: "Docker",
+        logoKey: "docker",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+      },
+      {
+        name: "AWS",
+        logoKey: "aws",
+        logoUrl:
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5Z_-H8p4Me5_aLRJb6zKJbwlDbWnbRwZu9B-seAiyhySpqOyufJZB0Mc&s=10",
+      },
+      {
+        name: "Nginx",
+        logoKey: "nginx",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
+      },
+      {
+        name: "Git",
+        logoKey: "git",
+        logoUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+      },
+      {
+        name: "GitHub",
+        logoKey: "github",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/github/github-original.svg",
+      },
+      {
+        name: "Bash",
+        logoKey: "bash",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/bash/bash-plain.svg",
+      },
     ],
   },
   {
     id: "skills-ai",
     title: "AI & Software Engineering",
     items: [
-      { name: "Gemini API", logoKey: "gemini" },
-      { name: "Codex", logoKey: "codex" },
-      { name: "Spec-driven Development", logoKey: "spec" },
+      {
+        name: "Gemini API",
+        logoKey: "gemini",
+        logoUrl: "/icons/skills/gemini.svg",
+      },
+      {
+        name: "Codex",
+        logoKey: "codex",
+        logoUrl:
+          "https://raw.githubusercontent.com/devicons/devicon/ff435a0fff0391aefbf70d63a3fe7cfe64f82df0/icons/codex/codex-original.svg",
+      },
+      {
+        name: "Spec-driven Development",
+        logoKey: "spec",
+      },
     ],
   },
 ];

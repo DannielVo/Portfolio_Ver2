@@ -55,7 +55,10 @@ export default function SkillsSection({
                       className="w-5 h-5 flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
-                      <SkillBrandLogo logoKey={item.logoKey} />
+                      <SkillBrandLogo
+                        logoKey={item.logoKey}
+                        logoUrl={item.logoUrl}
+                      />
                     </span>
                     <span>{item.name}</span>
                   </button>
