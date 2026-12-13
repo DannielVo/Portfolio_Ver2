@@ -108,16 +108,6 @@ function ProjectCard({
         </div>
 
         <footer className="mt-auto pt-4 border-t border-border flex flex-wrap items-center gap-4">
-          {project.hasLiveDemo && (
-            <button
-              type="button"
-              onClick={() => onInspectProject(project)}
-              className="inline-flex items-center justify-center gap-1 h-11 px-4 bg-primary text-on-primary rounded-[8px] text-[14px] font-medium leading-[1.5] whitespace-nowrap shrink-0 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 cursor-pointer"
-            >
-              <span>Take a look</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
           <a
             href={project.githubUrl}
             target="_blank"
@@ -127,6 +117,17 @@ function ProjectCard({
             <GitHubBrandMark className="w-4 h-4" />
             <span>GitHub</span>
           </a>
+          {project.hasLiveDemo && project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 h-11 px-4 bg-primary text-on-primary rounded-[8px] text-[14px] font-medium leading-[1.5] whitespace-nowrap shrink-0 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 cursor-pointer"
+            >
+              <span>Take a look</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
         </footer>
       </div>
     </article>
