@@ -18,14 +18,15 @@ export default function Footer({ onOpenResume, onOpenContact }: FooterProps) {
         </p>
 
         <div className="flex items-center gap-2 pr-[calc(3.5rem+env(safe-area-inset-right,0px))] md:pr-[calc(4rem+env(safe-area-inset-right,0px))] 2xl:pr-0">
-          <button
-            type="button"
-            onClick={onOpenResume}
+          <a
+            href={CONTACT_INFO.resume}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Resume"
             className="inline-flex items-center justify-center w-11 h-11 text-body hover:text-primary rounded-[8px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 cursor-pointer"
           >
             <FileText className="w-5 h-5" aria-hidden="true" />
-          </button>
+          </a>
 
           <a
             href={CONTACT_INFO.linkedin}
